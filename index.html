@@ -229,7 +229,8 @@ button{background:linear-gradient(120deg,#e8dce9,#b9a9c8);color:#17131b}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 </head>
-<body><div id="upuLoader" style="position:fixed;inset:0;z-index:99999;background:#080d25;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#ffc4df;font-family:Georgia,serif;transition:opacity .8s"><div style="font-size:56px;animation:float 3s ease-in-out infinite">🌙</div><div style="font-size:1.15rem;letter-spacing:1px">Encendiendo las estrellas…</div></div>
+<body><script>(function(){try{if(/[?&]reiniciar/.test(location.search)){['up25.bhSeen','upu.cieloEstrellas','upuCF.desbloqueada','upuCF.entered','upuCF.habitacionesVisitadas','upuCF.reasonIndex','upuCF.visitados'].forEach(function(k){localStorage.removeItem(k)});history.replaceState(null,'',location.pathname)}}catch(_){}})();</script>
+<div id="upuLoader" style="position:fixed;inset:0;z-index:99999;background:#080d25;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#ffc4df;font-family:Georgia,serif;transition:opacity .8s"><div style="font-size:56px;animation:float 3s ease-in-out infinite">🌙</div><div style="font-size:1.15rem;letter-spacing:1px">Encendiendo las estrellas…</div></div>
 <main class="wrap">
 <div class="entry-gate" id="entryGate">
 <div class="entry-card">
@@ -780,6 +781,8 @@ document.querySelectorAll('.playlist-room audio').forEach(current => {
 <style id="up27-css">
 #cfUnlockOverlay .cf-unlock-card{background:radial-gradient(ellipse at 50% 0,#b24f7b 0,#6b2a4d 55%,#2f1026 100%);border:1px solid #ffb0cf;box-shadow:0 0 55px #ff8fb866,inset 0 0 40px #ffffff14;overflow:hidden}
 #cfUnlockReveal{position:relative}
+#cfUnlockOverlay .cf-unlock-card:has(.cf-reveal-in) .cf-unlock-anim{display:none}
+#cfUnlockOverlay .cf-unlock-card:has(.cf-reveal-in){padding-top:34px}
 .cfx-sparks{position:absolute;inset:-26px -18px;pointer-events:none;overflow:hidden}
 .cfx-sparks i{position:absolute;bottom:-10px;font-style:normal;color:#ffe8a8;text-shadow:0 0 8px #ffc4df;animation:cfxUp linear infinite;opacity:0}
 @keyframes cfxUp{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:.9}100%{transform:translateY(-360px) scale(1.1);opacity:0}}
@@ -2076,5 +2079,23 @@ window.openBlackHole=function(){i=0;render();m.classList.add('open')};
   if(el){var n=new Date(),d=Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(2026,8,14))/86400000);
    el.textContent=d>=0?'Desde el 14 de septiembre · '+(d===1?'1 día':d+' días')+' brillando juntos 💗':''}
  };
+})();
+</script>
+<script id="up28-reset">
+(function(){
+ var m=document.querySelector('.hero .moon');if(!m)return;
+ m.style.cssText+=';user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;cursor:default';
+ var t=null;
+ function go(){
+  ['up25.bhSeen','upu.cieloEstrellas','upuCF.desbloqueada','upuCF.entered','upuCF.habitacionesVisitadas','upuCF.reasonIndex','upuCF.visitados'].forEach(function(k){try{localStorage.removeItem(k)}catch(_){}});
+  if(navigator.vibrate){try{navigator.vibrate([40,60,40])}catch(_){}}
+  if(typeof showToast==='function')showToast('🌙 Reiniciando el universo…');
+  setTimeout(function(){location.reload()},900);
+ }
+ function start(e){clearTimeout(t);t=setTimeout(go,3000)}
+ function stop(){clearTimeout(t)}
+ m.addEventListener('pointerdown',start);
+ ['pointerup','pointerleave','pointercancel'].forEach(function(ev){m.addEventListener(ev,stop)});
+ m.addEventListener('contextmenu',function(e){e.preventDefault()});
 })();
 </script>
