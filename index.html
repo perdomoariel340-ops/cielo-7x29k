@@ -1937,3 +1937,22 @@ window.openBlackHole=function(){i=0;render();m.classList.add('open')};
 })();
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
+
+<script id="up25-detalles">
+(function(){
+ var st=document.createElement('style');
+ st.textContent='.upu-sp{position:fixed;pointer-events:none;z-index:9998;font-size:14px;color:#ffe8a8;text-shadow:0 0 8px #ffc4df;transform:translate(-50%,-50%);animation:upuSp .9s ease-out forwards}@keyframes upuSp{to{opacity:0;transform:translate(-50%,-120%) scale(.4)}}';
+ document.head.appendChild(st);
+ var last=0,E=['✦','✧','·','✨'];
+ function sp(x,y){
+  var n=Date.now();if(n-last<90)return;last=n;
+  var d=document.createElement('div');d.className='upu-sp';d.textContent=E[Math.floor(Math.random()*E.length)];
+  d.style.left=x+'px';d.style.top=y+'px';document.body.appendChild(d);setTimeout(function(){d.remove()},950);
+ }
+ document.addEventListener('touchmove',function(e){var t=e.touches[0];if(t)sp(t.clientX,t.clientY)},{passive:true});
+ document.addEventListener('mousemove',function(e){if(e.buttons)sp(e.clientX,e.clientY)});
+ document.addEventListener('click',function(e){
+  if(e.target.closest&&e.target.closest('button,.room-button,a')&&navigator.vibrate){try{navigator.vibrate(12)}catch(_){}}
+ },true);
+})();
+</script>
