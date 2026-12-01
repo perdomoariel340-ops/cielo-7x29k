@@ -227,7 +227,8 @@ button{background:linear-gradient(120deg,#e8dce9,#b9a9c8);color:#17131b}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 </head>
-<body><main class="wrap">
+<body><div id="upuLoader" style="position:fixed;inset:0;z-index:99999;background:#080d25;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#ffc4df;font-family:Georgia,serif;transition:opacity .8s"><div style="font-size:56px;animation:float 3s ease-in-out infinite">🌙</div><div style="font-size:1.15rem;letter-spacing:1px">Encendiendo las estrellas…</div></div>
+<main class="wrap">
 <div class="entry-gate" id="entryGate">
 <div class="entry-card">
 <div class="entry-icon">👑</div>
@@ -242,6 +243,7 @@ button{background:linear-gradient(120deg,#e8dce9,#b9a9c8);color:#17131b}
 <div class="month-banner" id="monthBanner"></div>
 <div class="moon">🌙</div>
 <div class="date">14 DE SEPTIEMBRE</div>
+<div id="upuDias" style="color:#ffe8a8;margin-top:6px;font-size:1rem"></div>
 <h1>Nuestro pequeño universo</h1>
 <p class="intro">Entre millones de estrellas, qué bonito coincidir contigo. Esta página guarda algunos pedacitos de nuestra historia, y todavía quedan muchos recuerdos por agregar. ❤️</p>
 <!-- Lotso: guía de bienvenida -->
@@ -1899,5 +1901,36 @@ q('.bh-prev').onclick=()=>{if(i>0){i--;render()}};q('.bh-next').onclick=()=>{if(
 const close=()=>m.classList.remove('open');q('.bh-close').onclick=close;m.addEventListener('click',e=>{if(e.target===m)close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 window.openBlackHole=function(){i=0;render();m.classList.add('open')};
+})();
+</script>
+
+<script id="up24-mejoras">
+(function(){
+ /* Pantalla de carga */
+ var L=document.getElementById('upuLoader');
+ function hide(){if(!L)return;L.style.opacity='0';setTimeout(function(){L&&L.remove();L=null},850)}
+ if(document.readyState==='complete')hide();else window.addEventListener('load',hide);
+ setTimeout(hide,9000);
+ /* Contador de días juntos (desde el 14 de septiembre de 2026) */
+ var el=document.getElementById('upuDias');
+ if(el){
+  var n=new Date(),a=new Date(2026,8,14),h=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+  var d=Math.round((h-a)/86400000);
+  if(d>=0){
+   var m=(n.getFullYear()-a.getFullYear())*12+n.getMonth()-a.getMonth();
+   if(n.getDate()<a.getDate())m--;
+   var r=new Date(a.getFullYear(),a.getMonth()+m,a.getDate()),rd=Math.round((h-r)/86400000);
+   var t=d===1?'1 día':d+' días';
+   var ex=m>0?' ('+m+(m===1?' mes':' meses')+(rd?' y '+rd+(rd===1?' día':' días'):'')+')':'';
+   el.textContent='💗 Llevamos '+t+' juntos'+ex;
+  }
+ }
+ /* Solo un audio/video a la vez, y pausa al salir de la página */
+ document.addEventListener('play',function(e){
+  document.querySelectorAll('audio,video').forEach(function(x){if(x!==e.target&&!x.paused)x.pause()});
+ },true);
+ document.addEventListener('visibilitychange',function(){
+  if(document.hidden)document.querySelectorAll('audio,video').forEach(function(x){if(!x.paused)x.pause()});
+ });
 })();
 </script>
