@@ -363,6 +363,15 @@ button{background:linear-gradient(120deg,#e8dce9,#b9a9c8);color:#17131b}
   <div class="fc-names"><span>Fernanda</span><span class="fc-heart">♥</span><span>Cristofer</span></div>
   <p class="fc-note">Desde dos lugares distintos, brillando bajo el mismo cielo. 🌙</p>
 </div><p class="muted">Cada estrella guarda una razón, un deseo o algo que me gusta de ti. Toca para descubrirlas.</p>
+<style id="up26-css">
+.up-sky{position:relative;height:clamp(320px,62vh,460px);margin:14px 0 6px;border-radius:22px;overflow:hidden;border:1px solid #d98aae88;background:radial-gradient(ellipse at 25% 20%,#6a2f6a88 0,transparent 55%),radial-gradient(ellipse at 80% 75%,#3b3a8f77 0,transparent 55%),radial-gradient(ellipse at 50% 50%,#2a1233 0,#0a0716 80%);box-shadow:inset 0 0 60px #0008,0 0 26px #ff8fb822}
+#upSkyCv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation;cursor:pointer}
+.up-sky-hint{position:absolute;left:0;right:0;bottom:10px;text-align:center;color:#ffe3ee;font-size:.82rem;opacity:.85;pointer-events:none;text-shadow:0 0 8px #000}
+.up-sky-prog{text-align:center;color:#ffe8a8;font-size:.95rem;margin:4px 0 10px;letter-spacing:.5px}
+#stars .stars-grid{display:none!important}
+</style>
+<div class="up-sky" id="upSky"><canvas id="upSkyCv"></canvas><div class="up-sky-hint" id="upSkyHint">Toca las estrellas brillantes ✦ y descubre qué guardan</div></div>
+<div class="up-sky-prog" id="upSkyProg"></div>
 <div class="stars-grid">
 <button class="star-node" onclick="revealStar(0)"><span>✦</span><small>01</small></button><button class="star-node" onclick="revealStar(1)"><span>✧</span><small>02</small></button><button class="star-node" onclick="revealStar(2)"><span>★</span><small>03</small></button><button class="star-node" onclick="revealStar(3)"><span>✦</span><small>04</small></button><button class="star-node" onclick="revealStar(4)"><span>✧</span><small>05</small></button><button class="star-node" onclick="revealStar(5)"><span>★</span><small>06</small></button><button class="star-node" onclick="revealStar(6)"><span>✦</span><small>07</small></button><button class="star-node" onclick="revealStar(7)"><span>✧</span><small>08</small></button>
 </div><div class="game-output" id="starOutput">Elige una estrella, viajera. 🌌</div></section>
@@ -1954,5 +1963,59 @@ window.openBlackHole=function(){i=0;render();m.classList.add('open')};
  document.addEventListener('click',function(e){
   if(e.target.closest&&e.target.closest('button,.room-button,a')&&navigator.vibrate){try{navigator.vibrate(12)}catch(_){}}
  },true);
+})();
+</script>
+
+<script id="up26-cielo">
+(function(){
+ var cv=document.getElementById('upSkyCv'),box=document.getElementById('upSky'),prog=document.getElementById('upSkyProg'),hint=document.getElementById('upSkyHint');
+ if(!cv)return;
+ var x=cv.getContext('2d'),W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,2),N=8,found=[];
+ try{found=JSON.parse(localStorage.getItem('upu.cieloEstrellas')||'[]').filter(function(v){return v>=0&&v<N})}catch(_){}
+ var bg=[],i;for(i=0;i<110;i++)bg.push({x:Math.random(),y:Math.random(),r:Math.random()*1.4+.3,p:Math.random()*6.28,v:.6+Math.random()*1.8});
+ var pts=[];for(i=0;i<N;i++){var t=i*6.2832/N,hx=16*Math.pow(Math.sin(t),3),hy=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);pts.push({u:.5+hx/40,v:.46-(hy-(-2))/36})}
+ var shots=[],wishes=[],nextShot=Date.now()+3000;
+ function size(){var r=box.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+ function P(k){return{x:pts[k].u*W,y:pts[k].v*H}}
+ function star(cx,cy,R,r){x.beginPath();for(var k=0;k<8;k++){var a=k*Math.PI/4-Math.PI/2,rr=k%2?r:R;x.lineTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr)}x.closePath();x.fill()}
+ function updProg(){var n=found.length;prog.textContent=n>=N?'💗 Las 8 estrellas formaron un corazón':'✦ '+n+' de '+N+' estrellas descubiertas'}
+ function shoot(sx,sy){shots.push({x:sx,y:sy,vx:5+Math.random()*3,vy:2.5+Math.random()*2,l:1})}
+ function pick(e){
+  var r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,b=-1,bd=34;
+  for(var k=0;k<N;k++){var p=P(k),d=Math.hypot(p.x-px,p.y-py);if(d<bd){bd=d;b=k}}
+  if(b>=0){
+   if(found.indexOf(b)<0){found.push(b);try{localStorage.setItem('upu.cieloEstrellas',JSON.stringify(found))}catch(_){}
+    if(found.length===N&&navigator.vibrate){try{navigator.vibrate([30,60,30])}catch(_){}}}
+   if(typeof window.revealStar==='function')window.revealStar(b);
+   var p2=P(b);for(var q=0;q<10;q++)wishes.push({x:p2.x,y:p2.y,a:q*.628,l:1});
+   updProg();if(hint)hint.style.display='none';
+  }else{shoot(px-30,py-20);wishes.push({x:px,y:py,a:0,l:1,w:1});if(hint)hint.textContent='✨ Pide un deseo mientras cae la estrella'}
+ }
+ cv.addEventListener('pointerdown',pick);
+ function frame(now){
+  requestAnimationFrame(frame);
+  if(!cv.offsetParent||document.hidden)return;
+  if(!W||Math.abs(box.clientWidth-W)>1)size();
+  var T=now/1000;x.clearRect(0,0,W,H);
+  bg.forEach(function(s){var a=.35+.65*Math.abs(Math.sin(T*s.v*.6+s.p));x.globalAlpha=a;x.fillStyle='#fff';x.beginPath();x.arc(s.x*W,s.y*H,s.r,0,6.2832);x.fill()});
+  x.globalAlpha=1;
+  var all=found.length>=N,k;
+  x.lineCap='round';x.shadowColor='#ffb0cf';x.shadowBlur=10;x.strokeStyle='#ffd0e2';x.lineWidth=1.6;
+  for(k=0;k<N;k++){var n2=(k+1)%N;if(n2===0&&!all)continue;if(found.indexOf(k)<0||found.indexOf(n2)<0)continue;var a1=P(k),a2=P(n2);x.globalAlpha=.75;x.beginPath();x.moveTo(a1.x,a1.y);x.lineTo(a2.x,a2.y);x.stroke()}
+  x.globalAlpha=1;
+  for(k=0;k<N;k++){var p=P(k),f=found.indexOf(k)>=0,pu=1+.18*Math.sin(T*2.2+k);
+   var g=x.createRadialGradient(p.x,p.y,0,p.x,p.y,f?34:26);g.addColorStop(0,f?'#ffe8a888':'#ffc4df66');g.addColorStop(1,'#ffc4df00');x.shadowBlur=0;x.fillStyle=g;x.beginPath();x.arc(p.x,p.y,f?34:26,0,6.2832);x.fill();
+   x.shadowColor=f?'#ffe8a8':'#ffc4df';x.shadowBlur=14;x.fillStyle=f?'#fff3c4':'#ffe3ee';star(p.x,p.y,(f?13:10)*pu,(f?4.5:3.5)*pu)}
+  x.shadowBlur=0;
+  if(Date.now()>nextShot){shoot(Math.random()*W*.7,Math.random()*H*.35);nextShot=Date.now()+7000+Math.random()*6000}
+  shots=shots.filter(function(s){s.x+=s.vx;s.y+=s.vy;s.l-=.016;if(s.l<=0)return false;
+   var gr=x.createLinearGradient(s.x,s.y,s.x-s.vx*9,s.y-s.vy*9);gr.addColorStop(0,'rgba(255,245,217,'+s.l+')');gr.addColorStop(1,'rgba(255,245,217,0)');
+   x.strokeStyle=gr;x.lineWidth=2;x.beginPath();x.moveTo(s.x,s.y);x.lineTo(s.x-s.vx*9,s.y-s.vy*9);x.stroke();return true});
+  wishes=wishes.filter(function(w){w.l-=.03;if(w.l<=0)return false;
+   if(w.w){x.globalAlpha=w.l;x.font='18px system-ui';x.fillStyle='#ffe8a8';x.fillText('✨',w.x-9,w.y-(1-w.l)*30)}
+   else{var d=(1-w.l)*34;x.globalAlpha=w.l;x.fillStyle='#fff3c4';x.beginPath();x.arc(w.x+Math.cos(w.a)*d,w.y+Math.sin(w.a)*d,2,0,6.2832);x.fill()}
+   x.globalAlpha=1;return true});
+ }
+ updProg();window.addEventListener('resize',size);requestAnimationFrame(frame);
 })();
 </script>
