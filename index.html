@@ -2074,6 +2074,12 @@ window.openBlackHole=function(){i=0;render();m.classList.add('open')};
  if(sp){var E=['✦','✧','·','♥'],h='',i;for(i=0;i<22;i++)h+='<i style="left:'+(Math.random()*100)+'%;font-size:'+(8+Math.random()*10)+'px;animation-duration:'+(6+Math.random()*7)+'s;animation-delay:'+(Math.random()*8)+'s">'+E[i%4]+'</i>';sp.innerHTML=h}
  var o=window.openConstellationUnlock;
  window.openConstellationUnlock=function(a){
+  var pm=document.getElementById('planetMemoryV10');
+  if(a&&pm&&pm.classList.contains('open')){
+   /* esperar a que cierre el recuerdo del planeta; si no, la animación pasa detrás */
+   var tries=0,w=setInterval(function(){tries++;if(!pm.classList.contains('open')||tries>240){clearInterval(w);setTimeout(function(){window.openConstellationUnlock(true)},500)}},250);
+   return;
+  }
   if(typeof o==='function')o(a);
   var el=document.getElementById('cfxDays');
   if(el){var n=new Date(),d=Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(2026,8,14))/86400000);
