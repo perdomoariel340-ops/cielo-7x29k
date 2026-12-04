@@ -340,10 +340,10 @@ button{background:linear-gradient(120deg,#e8dce9,#b9a9c8);color:#17131b}
 </div><p class="small">Puedes tocar cualquier destello; algunos secretos están un poquito más lejos que otros. 🌙</p></section>
 <section class="room-content" id="timeline">
 <button class="back-button" onclick="backHome()" type="button">← Volver a las habitaciones</button>
-<h2>Nuestra historia 📖</h2><p class="muted">Una historia que sigue escribiéndose. Toca cada capítulo para abrir una idea de recuerdo y completar con sus momentos.</p>
+<h2>Nuestra historia 📖</h2><p class="muted">Una historia que sigue escribiéndose, página a página. Toca cada capítulo para leer lo que guarda; los que todavía faltan por vivir son los que más espero.</p>
 <div class="timeline-list">
 <button class="timeline-entry" onclick="timelineNote(0)"><span class="timeline-date">14 de septiembre · Nuestro comienzo</span><strong>El primer capítulo</strong><small>La fecha que elegimos guardar al principio de este universo.</small></button>
-<button class="timeline-entry" onclick="timelineNote(1)"><span class="timeline-date">Un recuerdo para agregar</span><strong>La primera risa inolvidable</strong><small>Una caída de bicicleta que terminó en puras carcajadas. 😂</small></button>
+<button class="timeline-entry" onclick="timelineNote(1)"><span class="timeline-date">Nuestra primera risa</span><strong>La primera risa inolvidable</strong><small>Una caída de bicicleta que terminó en puras carcajadas. 😂</small></button>
 <button class="timeline-entry" onclick="timelineNote(2)"><span class="timeline-date">Un día especial</span><strong>Un momento que quiero guardar</strong><small>El día que fui a pedirle permiso a tu papá, muerto del susto. 🙈</small></button>
 <button class="timeline-entry" onclick="timelineNote(3)"><span class="timeline-date">Lo que viene</span><strong>Un recuerdo que aún no existe</strong><small>Todo lo bonito que todavía nos falta vivir.</small></button>
 </div><div class="game-output" id="timelineOutput">Toca un capítulo para leer su mensajito. 🌙</div></section>
@@ -384,7 +384,7 @@ button{background:linear-gradient(120deg,#e8dce9,#b9a9c8);color:#17131b}
 <section class="room-content" id="treasure">
 <button class="back-button" onclick="backHome()" type="button">← Volver a las habitaciones</button>
 <h2>Una sorpresa para ti 🎁</h2><p class="muted">No es un objeto enorme ni algo complicado. Es una pausa para recordarte que eres alguien muy especial.</p>
-<div class="treasure-box">💝<div class="treasure-question">¿Lista para abrir tu regalo?</div><button class="game-action" onclick="openTreasure()">✨ Abrir la cajita</button></div><div class="game-output" id="treasureOutput">La caja está esperando tu toque…</div></section>
+<div class="treasure-box"><span class="tb-gift">💝</span><div class="treasure-question">¿Lista para abrir tu regalo?</div><button class="game-action" onclick="openTreasure()">✨ Abrir la cajita</button></div><div class="game-output" id="treasureOutput">La caja está esperando tu toque…</div></section>
 <section class="room-content" id="couplequiz">
 <button class="back-button" onclick="backHome()" type="button">← Volver a las habitaciones</button>
 <h2>¿Cuánto nos conocemos? 💞</h2><p class="muted">Un mini juego para responder juntos. No hay respuestas malas: lo importante es conversar.</p>
@@ -471,7 +471,7 @@ button{background:linear-gradient(120deg,#e8dce9,#b9a9c8);color:#17131b}
 <section class="room-content" id="cielo14">
 <button class="back-button" onclick="backHome()" type="button">← Volver a las habitaciones</button>
 <h2>El cielo del 14 de septiembre 🌃</h2>
-<p class="muted">Así lució (o lucirá) el cielo esa noche de 2026, visto desde Neiva, Huila. Mueve el control para recorrer la noche y encontrar nuestras constelaciones, incluido Tauro y Piscis.</p>
+<p class="muted">Así lució el cielo la noche del 14 de septiembre de 2026, visto desde Neiva, Huila: la misma noche en que todo empezó. Mueve el control para recorrer las horas, o toca el botón para verla pasar sola, y busca las constelaciones que fueron testigos de nuestro comienzo, incluidos Tauro y Piscis.</p>
 <div class="sky-wrap">
 <canvas id="skyCanvas" width="520" height="520" aria-label="Cielo nocturno del 14 de septiembre de 2026 visto desde Neiva, Colombia"></canvas>
 <div class="sky-controls">
@@ -479,18 +479,19 @@ button{background:linear-gradient(120deg,#e8dce9,#b9a9c8);color:#17131b}
 <input id="skyTime" max="660" min="0" step="5" type="range" value="90"/>
 <div class="sky-time-label" id="skyTimeLabel">19:30</div>
 </div>
+<div class="sky-play"><button id="skyPlay" type="button">▶ Recorrer la noche</button></div><div class="sky-story" id="skyStory"></div>
 <p class="sky-note">Recreación ilustrativa a partir de las posiciones reales de las estrellas esa noche; no sustituye un planetario. 🌌</p>
 </div>
 </section>
 <section class="room-content" id="capsula">
 <button class="back-button" onclick="backHome()" type="button">← Volver a las habitaciones</button>
 <h2>Cápsula del tiempo ⏳</h2>
-<p class="muted">Guardé algo aquí dentro que se abre solo una vez: el 14 de diciembre.</p>
+<p class="muted">Guardé algo aquí dentro que se abre solo una vez: el 14 de diciembre. Hasta entonces, la cápsula descansa en silencio, esperándote.</p>
 <div class="capsule-box" id="capsuleBox">
 <div class="capsule-locked" id="capsuleLocked">
 <div class="capsule-icon">🔒</div>
 <div class="capsule-countdown" id="capsuleCountdown">--</div>
-<p class="capsule-hint">Pista: dentro hay algo que nunca te había dicho así de completo. Mientras llega la fecha, piensa en lo primero que sentiste el 14 de septiembre… eso también está guardado aquí. 💫</p>
+<p class="capsule-hint">Pista: dentro hay algo que nunca te había dicho así de completo, con calma y sin apuros. Mientras llega la fecha, piensa en lo primero que sentiste el 14 de septiembre… eso también está guardado aquí. Hay cosas que se abren mejor cuando se esperan, y esta es una de ellas. 💫</p>
 </div>
 <div class="capsule-open" id="capsuleOpen" style="display:none">
 <div class="capsule-icon">💌</div>
@@ -518,12 +519,12 @@ button{background:linear-gradient(120deg,#e8dce9,#b9a9c8);color:#17131b}
 <section class="room-content" id="capsula2">
 <button class="back-button" onclick="backHome()" type="button">← Volver a las habitaciones</button>
 <h2>Un año juntos 🎂</h2>
-<p class="muted">Esta cápsula se abre el día que cumplamos nuestro primer año.</p>
+<p class="muted">Esta cápsula se abre el día que cumplamos nuestro primer año. Falta bastante, pero cada día que pasa la acerca un poquito.</p>
 <div class="capsule-box" id="capsuleBox2">
 <div class="capsule-locked" id="capsuleLocked2">
 <div class="capsule-icon">🔒</div>
 <div class="capsule-countdown" id="capsuleCountdown2">--</div>
-<p class="capsule-hint">Pista: aquí voy a mirar hacia atrás, a todo este primer año, y a decirte lo orgulloso que estoy de lo que construimos. 🌌</p>
+<p class="capsule-hint">Pista: aquí voy a mirar hacia atrás, a todo este primer año, y a decirte lo orgulloso que estoy de lo que construimos. Cada día que pasa es una línea más de esa carta. 🌌</p>
 </div>
 <div class="capsule-open" id="capsuleOpen2" style="display:none">
 <div class="capsule-icon">💌</div>
@@ -606,14 +607,14 @@ button{background:linear-gradient(120deg,#e8dce9,#b9a9c8);color:#17131b}
 <footer>Hecho con cariño, pensando en ti. Nuestro pequeño universo 🖤🌙</footer>
 <section class="secret-finale" id="secretFinale" style="display:none;text-align:center;background:linear-gradient(145deg,#7d3355,#55203c);border:1px solid #d98aae;border-radius:22px;padding:25px;margin:20px 0"><h2>Un último secreto 🌙</h2><p class="muted" style="font-size:1.15rem">Si llegaste hasta aquí, todavía tengo muchísimas cosas bonitas que vivir contigo… ❤️</p><div style="font-size:2rem">🖤 ✨ 🌙 ✨ 🖤</div></section></main>
 <script>const letters={
-triste:"Si hoy tienes un día pesado, quisiera que te acuerdes de que no tienes que poder con todo al mismo tiempo. Ojalá pudiera hacerte compañía, escucharte y recordarte lo mucho que vales. ❤️",
-amo:"Me gustan tus ocurrencias, tus fotos, nuestras conversaciones y hasta esas bobadas que nos dan risa. No necesito que todo sea perfecto; me gusta seguir conociéndote tal como eres. 💕",
-promesa:"Quiero que sigamos aprendiendo a hablarnos bonito, a escucharnos y a respetarnos incluso cuando pensemos distinto. Para mí, cuidar lo nuestro también es cuidar cómo nos tratamos. ✨",
-recuerdo:"A veces vuelvo a leer nuestros mensajes o miro una foto y me quedo sonriendo. Son momentos sencillos, pero me gusta tenerlos guardados porque son parte de nuestra historia. 🌙",
-sonrisa:"Si este día viene un poquito complicado, quiero dejarte estas palabras para que tengas algo bonito que leer. No tienes que resolverlo todo hoy ni fingir que estás bien todo el tiempo. Ojalá encuentres una razón pequeña para sonreír, descanses cuando lo necesites y recuerdes que mereces paciencia, cariño y cosas bonitas. ❤️",
-futuro:"Me ilusionan los planes sencillos: caminar sin afán, descubrir un lugar nuevo, probar algo rico, tomar fotos espontáneas y reírnos por cualquier tontería. No necesito que cada día sea extraordinario; me basta con que sigamos construyendo recuerdos con sinceridad, respeto y muchas ganas de conocernos mejor.",
-gracias:"Gracias por las conversaciones, por los momentos inesperados y por cada detalle que, quizá sin darte cuenta, vuelve especial un día normal. Me gusta descubrir tus gustos, escuchar tus historias y aprender cosas nuevas de ti. Espero que nunca olvides lo valiosa que eres y todo lo bonito que mereces.",
-extraño:"Si estás leyendo esto, imagina que te llega un mensajito lleno de cariño. Aunque cada quien esté en sus cosas, hay recuerdos que nos acercan: una conversación, una foto, una canción o una broma que solo nosotros entendemos. Cuando podamos hablar, quiero que tengamos mil cosas más que contarnos."
+triste:"Si estás leyendo esto en un día pesado, quiero que lo primero que hagas sea respirar hondo, aunque sea una sola vez. No tienes que poder con todo al mismo tiempo, ni tener todas las respuestas, ni fingir una sonrisa para que los demás se sientan tranquilos. Los días difíciles también hacen parte del camino, y no dicen nada malo de ti.\n\nOjalá pudiera estar ahí para escucharte sin interrumpir, sentarme a tu lado en silencio si eso es lo que necesitas, o hacerte reír con alguna tontería hasta que se te olvide por un ratito. Aunque estemos en lugares distintos, te dejo estas palabras para que se queden contigo.\n\nEres más fuerte de lo que crees, más valiosa de lo que a veces te permites pensar, y mereces la misma paciencia que le das a los demás. Descansa, toma agua, abrígate. Esto también va a pasar, y yo voy a seguir aquí cuando quieras contármelo. ❤️",
+amo:"Hay cosas tuyas que adoro y que quizá ni notas. Adoro tu risa, esa que aparece de repente y vuelve ligero cualquier día. Adoro cómo te emocionas con lo que te gusta y la forma en que cuentas las cosas, con todos los detalles, como si quisieras que yo también estuviera ahí.\n\nAdoro tus ocurrencias, las fotos que me mandas porque sí, las bobadas que solo nosotros entendemos y las conversaciones que se alargan sin que ninguno quiera despedirse. Adoro tu paciencia conmigo, tu manera de ser tan tú, sin disfraces, y que no necesites ser perfecta para que me parezcas increíble.\n\nSi algún día dudas de lo que provocas en mí, vuelve a esta lista. Y sé que todavía me faltan muchísimas cosas por descubrir de ti que, estoy seguro, también voy a adorar. 💕",
+promesa:"Te prometo lo que sí puedo cumplir, que es lo único que vale la pena prometer. Prometo hablarte siempre con respeto, incluso cuando estemos molestos o pensemos distinto. Prometo escucharte de verdad, no para responder, sino para entenderte. Prometo que, si algo me incomoda, te lo voy a decir con cariño en lugar de guardármelo hasta que pese.\n\nPrometo cuidar lo que construimos: las conversaciones largas, las bromas que solo nosotros entendemos, la confianza, los planes que todavía no tienen fecha. Prometo celebrar tus logros como si fueran míos y acompañarte en los días en que nada sale bien.\n\nNo te prometo que todo vaya a ser perfecto, porque nada lo es. Te prometo que voy a elegirte, con ganas y con calma, todos los días que pueda. Y que cuando aparezcan el miedo o las dudas, voy a volver a lo esencial: tú, yo y las ganas de que esto funcione. ✨",
+recuerdo:"A veces, en medio del día, vuelvo a leer nuestros mensajes o abro una foto y me quedo mirando la pantalla sonriendo como un tonto. Me acuerdo del 14 de septiembre, del día en que decidimos dejar de darle vueltas y simplemente empezar. Me acuerdo de la caída de la bicicleta y de esa carcajada que no pudimos parar. Me acuerdo de los nervios de ir a pedirle permiso a tu papá, y de lo rápido que me latía el corazón.\n\nPueden parecer momentos pequeños, pero son los que más guardo, porque en ellos éramos simplemente nosotros, sin guion y sin esfuerzo. Cada recuerdo es una estrella más en este cielo que estamos armando.\n\nY lo mejor es que todavía no los hemos vivido todos. Los recuerdos más bonitos, estoy seguro, todavía están por llegar. 🌙",
+sonrisa:"Si necesitas una sonrisa, aquí va una prestada: imagina que estoy frente a ti poniendo la cara más graciosa que sé hacer, y que tú ya no puedes aguantar la risa. Funciona siempre, ¿verdad? Aunque sea un poquito.\n\nAcuérdate de lo que pasó con la bicicleta, de esa carcajada que nos duró un buen rato. Acuérdate de alguna broma que solo nosotros entendemos, esa que si se la contáramos a otra persona no le haría ni gracia, pero a nosotros nos tumba de risa.\n\nY si todavía no se te escapa la sonrisa, no pasa nada. No tienes que resolver nada hoy ni mostrarte bien si no lo estás. Solo quería recordarte que tienes una de las sonrisas más bonitas que conozco, y que me hace feliz saber que existe, incluso cuando no la estoy viendo. 😊",
+futuro:"Me imagino un futuro lleno de cosas sencillas y, justamente por eso, enormes. Caminar sin afán por un lugar que no conozcamos, perdernos un poquito y reírnos de que nos perdimos. Probar un plato nuevo y discutir quién escogió mejor. Tomar fotos espontáneas que salgan movidas y que de todos modos nos encanten.\n\nQuiero conocer más de dónde vienes, compartir una mesa larga con tu familia y con la mía, y que un viaje juntos deje de ser una idea para convertirse en maletas listas. Quiero amanecer sin prisa, planear sin presión y descubrir contigo qué se siente estar en el mismo lugar el mismo día, sin pantallas de por medio.\n\nNo necesito que cada día sea extraordinario. Me basta con que sigamos construyendo con sinceridad, respeto y muchas ganas, un recuerdo a la vez, hasta que algún día miremos atrás y nos riamos de lo lejos que quedó todo esto de querernos a distancia. 🌷",
+gracias:"Gracias por existir, así de simple y así de grande. Gracias por las conversaciones que me dejan pensando, por los mensajes inesperados que me arreglan el día, por las veces que escuchaste lo que me costaba decir sin juzgarme. Gracias por tu paciencia, por tu risa y por esa manera tuya de volver especial un día cualquiera sin darte cuenta.\n\nGracias por darme la oportunidad de conocerte de verdad: tus gustos, tus miedos, tus sueños, los detalles que no se ven a primera vista. Cada cosa nueva que descubro de ti me da más ganas de seguir descubriendo.\n\nOjalá nunca olvides lo valiosa que eres, lo mucho que mereces y lo bonito que haces sentir a quienes te rodean. Y que, pase lo que pase, recuerdes que en algún lugar hay alguien que se alegra profundamente de que tú existas. ✨",
+extraño:"Si estás leyendo esto es porque me extrañas, y quiero que sepas que yo también. Extraño lo cotidiano: tus mensajes, tu voz, las ganas de contarte cualquier cosa apenas me pasa. La distancia a veces pesa, lo sé, pero también me recuerda lo mucho que vale lo que tenemos.\n\nCierra los ojos un momento e imagina que estoy ahí, que te doy ese abrazo largo que tanto quiero darte. Mira la luna esta noche: yo la miro también, y es el mismo cielo para los dos. Eso, por pequeño que parezca, me hace sentir cerca.\n\nCuando podamos hablar, quiero que tengamos mil cosas por contarnos, y cuando podamos vernos, quiero que el tiempo se estire lo más que pueda. Mientras tanto, guarda estas palabras: aunque no me veas, estoy pensando en ti. 🌙"
 };
 function show(k){let e=document.getElementById('letter');e.textContent=letters[k];e.style.display='block';e.scrollIntoView({behavior:'smooth',block:'nearest'})}
 let q=0;
@@ -650,9 +651,21 @@ function completePhrase(){document.getElementById('phraseOutput').textContent=ph
 function whoIsMoreLikely(){document.getElementById('likelyOutput').textContent=likely[Math.floor(Math.random()*likely.length)]}
 </script><script>
 const visitedRooms=new Set();
-const starNotes=["Me encanta que seas tú, sin tener que fingir nada. ❤️","Tu forma de reír puede volver bonito un día cualquiera. ✨","Me gusta seguir descubriendo detalles nuevos de ti. 🌷","Ojalá nunca dudes de lo valiosa que eres. 💗","Gracias por dejarme conocer pedacitos de tu mundo. 🌙","Me ilusionan los recuerdos que todavía nos faltan. 🪐","Me gusta poder compartir contigo cosas simples. 🫶","Entre tantas personas, qué bonito coincidir contigo. 💫"];
+const starNotes=["Me encanta que seas tú, sin tener que fingir nada. Eres de esas personas con las que no hace falta actuar, y eso, créeme, es de lo más bonito que me ha pasado. ❤️",
+"Tu forma de reír puede volver bonito un día cualquiera. A veces me basta recordarla para que se me suavice todo lo que traía encima. ✨",
+"Me gusta seguir descubriendo detalles nuevos de ti: lo que te emociona, lo que te da pereza, lo que te hace pensar. Cada uno es como encontrar una estrella más. 🌷",
+"Ojalá nunca dudes de lo valiosa que eres. Si algún día se te olvida, aquí quedó escrito para que vuelvas a leerlo las veces que haga falta. 💗",
+"Gracias por dejarme conocer pedacitos de tu mundo. Sé que no siempre es fácil abrirse, y valoro de corazón cada vez que lo haces conmigo. 🌙",
+"Me ilusionan los recuerdos que todavía nos faltan: los viajes, las fotos movidas, las risas sin motivo. Todo eso ya existe, solo está esperando su turno. 🪐",
+"Me gusta poder compartir contigo cosas simples: una canción, una broma, un plan sin importancia. Contigo lo sencillo se vuelve especial. 🫶",
+"Entre tantas personas, tantos lugares y tantas estrellas, qué bonito haber coincidido contigo. De todas las casualidades, esta es mi favorita. 💫"
+];
 function revealStar(i){document.getElementById('starOutput').textContent=starNotes[i]||'Una estrella para ti. ✨'}
-const timelineNotes=["El 14 de septiembre decidimos dejar de darle vueltas a lo que sentíamos y simplemente empezar. No hubo nada perfecto ni planeado, solo dos personas que se animaron a intentarlo. Desde ese día elegí quedarme, y sigo eligiendo hacerlo cada día que pasa. Ese es el primer capítulo de todo esto: el día en que decidimos ser nosotros. 💞","Nuestra primera risa inolvidable fue el día que te caíste de la bicicleta. No sabías si reírte o llorar, y yo tampoco sabía bien qué hacer, pero terminamos muertos de la risa los dos. Todavía me acuerdo de esa carcajada cada vez que pienso en ese momento. 😂🚲","Uno de los momentos que más guardo es el día que falté a clase para ir a presentarme y pedirle permiso a tu papá, como se debe. Estaba muerto del susto, no sabía ni qué decir, pero lo hice por ti y por lo que sentía. Fue de esos nervios que después se convierten en una de mis anécdotas favoritas. 🙈❤️","Uno de los sueños que tengo pendientes es hacer un viaje juntos con tu familia o con la mía. Conocer más de dónde vienes, compartir tiempo todos juntos, armar recuerdos nuevos fuera de la rutina. Todavía no tiene fecha, pero ya quiero que pase. 🧳🌄"];
+const timelineNotes=["El 14 de septiembre decidimos dejar de darle vueltas a lo que sentíamos y simplemente empezar. No hubo nada perfecto ni planeado, ninguna escena de película: solo dos personas que se animaron a intentarlo, con nervios y con ilusión.\n\nDesde ese día elegí quedarme, y sigo eligiéndolo cada mañana que pasa. Aquella fecha quedó guardada como el punto de partida de todo este universo, el lugar donde empezó a girar todo lo demás.\n\nEse es el primer capítulo: el día en que decidimos ser nosotros. 💞",
+"Nuestra primera risa inolvidable fue el día que te caíste de la bicicleta. No sabías si reírte o llorar, y yo tampoco sabía bien qué hacer, pero terminamos muertos de la risa los dos, de esas risas que duelen en la barriga y que ya no tienen vuelta atrás.\n\nSon momentos así, nada planeados y un poquito torpes, los que más me gustan de nosotros. Todavía me acuerdo de esa carcajada cada vez que pienso en ese día, y siempre termino sonriendo. 😂🚲",
+"Uno de los momentos que más guardo es el día que falté a clase para ir a presentarme y pedirle permiso a tu papá, como se debe. Estaba muerto del susto: no sabía ni cómo empezar a hablar y el corazón me latía a mil.\n\nPero lo hice, por ti y por lo que sentía, porque quería hacer las cosas bien desde el principio. Fue de esos nervios que, con el tiempo, se convierten en una de mis anécdotas favoritas y en una de las cosas de las que más orgulloso me siento. 🙈❤️",
+"Uno de los sueños que tengo pendientes es hacer un viaje juntos, con tu familia, con la mía, o con todos a la vez. Conocer más de dónde vienes, compartir una mesa larga, escuchar las historias que todos cuentan de ti y armar recuerdos nuevos lejos de la rutina.\n\nTodavía no tiene fecha, ni destino, ni maletas listas, pero ya existe en mi cabeza con todos sus detalles, y cada vez que pienso en él me dan más ganas de que pase. Ese capítulo todavía está en blanco, pero ya sé con quién quiero escribirlo. 🧳🌄"
+];
 function timelineNote(i){document.getElementById('timelineOutput').textContent=timelineNotes[i]||''}
 function openLetterEnvelope(){document.getElementById('envelopeLetter').textContent='Mi niña, quiero que recuerdes que mereces cariño bonito, tranquilidad, respeto y motivos para sonreír. Gracias por ser parte de mis días y por todos esos pequeños momentos que hacen especial nuestra historia. No importa cuántas cosas nos falten por vivir, me alegra que podamos seguir escribiéndolas. Te quiero. ❤️';}
 function openTreasure(){document.getElementById('treasureOutput').textContent='🎁 Sorpresa desbloqueada: hoy quería recordarte que no necesitas ser perfecta ni tener un día extraordinario para merecer amor. Me alegra coincidir contigo. Guarda este mensajito para cuando quieras volver a leerlo. ❤️'}
@@ -773,6 +786,7 @@ document.querySelectorAll('.playlist-room audio').forEach(current => {
 </svg>
 <div class="cfx-names"><span>Fernanda</span><span class="cfx-heart">♥</span><span>Cristofer</span></div>
 <p class="cfx-note">Nuestra propia constelación: la que fuimos formando planeta a planeta. 🌙</p>
+<p class="cfx-note2">Cada planeta guardaba un pedacito de nosotros, y al reunirlos todos, las estrellas se acomodaron solas. Así se siente esto: como si el universo hubiera hecho espacio para nuestros dos nombres.</p>
 <p class="cfx-days" id="cfxDays"></p>
 <button class="cfx-go" type="button" onclick="closeConstellationUnlock()">Seguir explorando ✨</button>
 </div>
@@ -2033,7 +2047,7 @@ window.openBlackHole=function(){i=0;render();m.classList.add('open')};
    var was=found.length;
    if(found.indexOf(b)<0){found.push(b);try{localStorage.setItem('upu.cieloEstrellas',JSON.stringify(found))}catch(_){}}
    note(b);var p2=P(b);burst(p2.x,p2.y,14);upd();
-   if(was<N&&found.length===N){setTimeout(function(){card.textContent='💗 Juntas dibujan un corazón: el nuestro';card.classList.add('on');clearTimeout(cardT);cardT=setTimeout(function(){card.classList.remove('on')},8000);if(navigator.vibrate){try{navigator.vibrate([30,60,30])}catch(_){}}},1800)}
+   if(was<N&&found.length===N){setTimeout(function(){card.textContent="💗 Juntas dibujan un corazón: el nuestro. Cada estrella era una razón distinta, y todas llevaban al mismo lugar: a ti.";card.classList.add('on');clearTimeout(cardT);cardT=setTimeout(function(){card.classList.remove('on')},8000);if(navigator.vibrate){try{navigator.vibrate([30,60,30])}catch(_){}}},1800)}
   }else{shoot(px-30,py-20);bursts.push({x:px,y:py,a:0,l:1,w:1})}
  }
  cv.addEventListener('pointerdown',pick);
@@ -2103,5 +2117,282 @@ window.openBlackHole=function(){i=0;render();m.classList.add('open')};
  m.addEventListener('pointerdown',start);
  ['pointerup','pointerleave','pointercancel'].forEach(function(ev){m.addEventListener(ev,stop)});
  m.addEventListener('contextmenu',function(e){e.preventDefault()});
+})();
+</script>
+<style id="up28-css">
+/* ===== Zonas mejoradas: cartas, sorpresa, cielo del 14, cápsulas, historia, estrellas ===== */
+@keyframes up28In{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes up28Float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes up28Glow{0%,100%{box-shadow:0 0 18px #d9b88a22,inset 0 0 30px #00000033}50%{box-shadow:0 0 38px #d9b88a55,inset 0 0 30px #00000033}}
+@keyframes up28Pop{0%{transform:scale(.3) rotate(-12deg);opacity:0}60%{transform:scale(1.18) rotate(4deg)}100%{transform:scale(1) rotate(0);opacity:1}}
+@keyframes up28Shake{0%,100%{transform:rotate(0)}15%{transform:rotate(-9deg) scale(1.05)}30%{transform:rotate(8deg) scale(1.08)}45%{transform:rotate(-7deg) scale(1.1)}60%{transform:rotate(6deg) scale(1.1)}80%{transform:rotate(-3deg)}}
+@keyframes up28Rise{from{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}to{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.5) rotate(var(--r))}}
+@keyframes up28Tick{from{transform:translateY(-6px);opacity:.3}to{transform:none;opacity:1}}
+@keyframes up28Twinkle{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes up28Draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes up28Spin{to{transform:rotate(360deg)}}
+@keyframes up28Seal{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+.up28-p{position:absolute;left:50%;top:50%;pointer-events:none;font-size:1.15rem;z-index:6;animation:up28Rise 1.7s ease-out forwards;will-change:transform,opacity}
+
+/* ---- Cartas ---- */
+#cartas .buttons{display:grid!important;grid-template-columns:1fr 1fr;gap:10px!important;margin-top:14px}
+#cartas .buttons button{display:flex;align-items:center;min-height:62px;padding:12px 14px!important;text-align:left;border-radius:18px!important;background:var(--glass)!important;color:var(--cream)!important;border:1px solid var(--line)!important;box-shadow:none!important;font:500 1.04rem/1.2 'Cormorant Garamond',Georgia,serif!important;letter-spacing:.01em!important;transition:transform .2s,border-color .2s,background .2s}
+#cartas .buttons button:hover,#cartas .buttons button:active{transform:translateY(-2px);border-color:var(--gold)!important}
+#cartas .buttons button.on{border-color:var(--gold)!important;background:rgba(217,184,138,.13)!important;box-shadow:0 0 22px #d9b88a22!important}
+#cartas .buttons button:last-child:nth-child(odd){grid-column:1/-1}
+#cartas #letter,#cartas #envelopeLetter.letter-open{position:relative;margin-top:16px;padding:24px 22px 20px!important;border-radius:6px 22px 22px 22px!important;background:linear-gradient(160deg,#f9efe3,#eedcc9)!important;color:#3b1d33!important;border:1px solid #d9b88a!important;box-shadow:0 16px 44px #0008,inset 0 0 46px #d9b88a33;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.24rem;line-height:1.62;white-space:normal!important;text-align:left}
+#cartas #letter p,#cartas #envelopeLetter p{margin:0 0 .85em}
+#cartas #letter .sig,#cartas #envelopeLetter .sig{text-align:right;font-style:italic;color:#7a2f55;margin:.4em 0 0}
+#cartas #letter.paper-in,#cartas #envelopeLetter.paper-in{animation:up28In .7s ease both}
+#cartas #letter:after{content:"🖤";position:absolute;right:16px;top:-14px;font-size:1.5rem;filter:drop-shadow(0 4px 6px #0006);animation:up28Seal .6s .2s both}
+#cartas .secret-envelope{position:relative;margin-top:26px!important;padding:20px!important;border-radius:24px!important;border:1px solid var(--line)!important;background:linear-gradient(165deg,rgba(255,255,255,.06),rgba(255,255,255,.015))!important}
+#cartas .secret-envelope h3{font:500 1.7rem 'Cormorant Garamond',Georgia,serif!important;font-style:italic;color:var(--pink)!important}
+#cartas .envelope-button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:150px!important;border:1px solid var(--gold)!important;border-radius:20px!important;background:radial-gradient(circle at 50% 30%,#5b2a52,#2b1429 78%)!important;color:var(--cream)!important;animation:up28Glow 3.4s ease-in-out infinite;overflow:visible!important}
+#cartas .envelope-button .e{font-size:3rem;display:block;animation:up28Float 3s ease-in-out infinite}
+#cartas .envelope-button span{font-size:.7rem!important;letter-spacing:.34em!important;color:var(--gold);font-family:'Jost',sans-serif;font-weight:400}
+#cartas .envelope-button.opened{animation:none;box-shadow:0 0 44px #d9b88a55}
+#cartas .envelope-button.opened .e{animation:up28Pop .8s both}
+#cartas #envelopeLetter{background:rgba(255,255,255,.04)!important;border:1px dashed var(--line)!important;color:var(--muted)!important;font-style:italic;border-radius:16px!important;margin-top:14px}
+
+/* ---- Sorpresa ---- */
+#treasure .treasure-box{position:relative;overflow:visible;padding:30px 22px 26px!important;border-radius:26px!important;border:1px solid var(--line)!important;background:radial-gradient(ellipse at 50% 0,rgba(232,180,196,.18),rgba(255,255,255,.02) 70%)!important}
+#treasure .tb-gift{display:inline-block;font-size:4rem;animation:up28Float 3s ease-in-out infinite;filter:drop-shadow(0 8px 14px #0008)}
+#treasure .treasure-box.shake .tb-gift{animation:up28Shake .65s ease both}
+#treasure .treasure-box.opened .tb-gift{animation:up28Pop .8s both}
+#treasure .treasure-question{font:500 1.5rem 'Cormorant Garamond',Georgia,serif!important;font-style:italic;color:var(--cream)!important;margin:14px 0 18px!important}
+#treasure #treasureOutput{white-space:normal!important;margin-top:16px;padding:20px 20px!important;border-radius:20px!important;background:rgba(255,255,255,.05)!important;border:1px solid var(--line)!important;color:var(--cream)!important;font:400 1.2rem/1.6 'Cormorant Garamond',Georgia,serif;text-align:left}
+#treasure #treasureOutput p{margin:0 0 .8em}
+#treasure #treasureOutput.paper-in{animation:up28In .6s ease both;border-color:var(--gold)!important}
+
+/* ---- Cielo del 14 ---- */
+#cielo14 #skyCanvas{border:1px solid var(--gold)!important;box-shadow:0 0 54px #e8b4c433,0 0 0 9px rgba(217,184,138,.06),inset 0 0 40px #0006!important;animation:up28Glow 5s ease-in-out infinite}
+#cielo14 .sky-controls{max-width:460px}
+#cielo14 .sky-controls label{color:var(--gold)!important;letter-spacing:.2em;text-transform:uppercase;font-size:.7rem}
+#cielo14 .sky-controls input[type=range]{-webkit-appearance:none;appearance:none;height:6px;border-radius:99px;background:linear-gradient(90deg,#d9b88a66,#e8b4c466);outline:0;accent-color:#d9b88a}
+#cielo14 .sky-controls input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3d6,#d9b88a);box-shadow:0 0 14px #d9b88a;border:0}
+#cielo14 .sky-controls input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3d6,#d9b88a);box-shadow:0 0 14px #d9b88a;border:0}
+#cielo14 .sky-time-label{font:600 2rem 'Cormorant Garamond',Georgia,serif!important;color:var(--cream)!important;letter-spacing:.08em}
+#cielo14 .sky-play{margin:6px 0 4px}
+#cielo14 .sky-play button{background:linear-gradient(135deg,#efdcb4,#c9a06a)!important;color:#2a1329!important;border:0!important;border-radius:999px!important;padding:11px 22px;font:500 .95rem 'Jost',sans-serif;letter-spacing:.04em;box-shadow:0 6px 18px #0004;cursor:pointer}
+#cielo14 .sky-story{max-width:460px;margin:14px auto 4px;padding:16px 18px;border-radius:20px;border:1px solid var(--line);background:var(--glass);text-align:left;transition:opacity .4s}
+#cielo14 .sky-story small{display:block;color:var(--gold);letter-spacing:.24em;font-size:.68rem;text-transform:uppercase;margin-bottom:6px}
+#cielo14 .sky-story p{margin:0;font:400 1.15rem/1.55 'Cormorant Garamond',Georgia,serif;color:var(--cream)}
+#cielo14 .sky-story.swap{opacity:0}
+
+/* ---- Cápsulas ---- */
+.capsule-box{max-width:440px!important}
+.cap-lockwrap{position:relative;width:132px;height:132px;margin:6px auto 14px;display:grid;place-items:center}
+.cap-lockwrap .capsule-icon{margin:0!important;font-size:3rem;animation:up28Float 3.4s ease-in-out infinite;filter:drop-shadow(0 0 16px #d9b88a66)}
+.cap-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.cap-ring circle{fill:none;stroke-width:3}
+.cap-ring-bg{stroke:rgba(217,184,138,.18)}
+.cap-ring-fg{stroke:#d9b88a;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1.2s ease;filter:drop-shadow(0 0 6px #d9b88a99)}
+#capsuleCountdown,#capsuleCountdown2{display:none!important}
+.cap-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 16px}
+.cap-cell{padding:12px 4px;border-radius:16px;border:1px solid var(--line);background:var(--glass)}
+.cap-cell b{display:block;font:600 1.8rem 'Cormorant Garamond',Georgia,serif;color:var(--cream)}
+.cap-cell b.tick{animation:up28Tick .35s ease}
+.cap-cell span{display:block;color:var(--gold);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;margin-top:2px}
+.capsule-hint{border-left:2px solid var(--gold)!important;background:rgba(255,255,255,.04)!important;color:var(--muted)!important;font:italic 400 1.12rem/1.6 'Cormorant Garamond',Georgia,serif!important;border-radius:0 16px 16px 0!important}
+.capsule-open .capsule-icon{animation:up28Pop .9s both}
+.capsule-message{background:linear-gradient(160deg,#f9efe3,#eedcc9)!important;color:#3b1d33!important;border:1px solid #d9b88a!important;border-radius:6px 22px 22px 22px!important;font:400 1.22rem/1.65 'Cormorant Garamond',Georgia,serif!important;padding:24px 22px!important;box-shadow:0 16px 44px #0008,inset 0 0 46px #d9b88a33;animation:up28In .9s ease both}
+
+/* ---- Nuestra historia ---- */
+#timeline .timeline-list{position:relative;display:grid;gap:14px!important;padding:6px 0 6px 26px!important;border:0!important;background:none!important;margin-top:18px!important}
+#timeline .timeline-list:before{content:"";position:absolute;left:8px;top:14px;bottom:14px;width:2px;border-radius:2px;background:linear-gradient(180deg,transparent,var(--gold) 12%,var(--pink) 88%,transparent);opacity:.7}
+#timeline .timeline-entry{position:relative;padding:16px 16px 15px!important;border-radius:20px!important;background:var(--glass)!important;border:1px solid var(--line)!important;color:var(--cream)!important;font-family:'Jost',sans-serif!important;transition:transform .2s,border-color .2s,background .2s;animation:none}
+#timeline .timeline-entry:before{content:"";position:absolute;left:-24px;top:22px;width:12px;height:12px;border-radius:50%;background:#2a1329;border:2px solid var(--gold);box-shadow:0 0 0 4px #160c19,0 0 14px #d9b88a66;transition:background .3s,transform .3s}
+#timeline .timeline-entry:hover{transform:translateX(3px)}
+#timeline .timeline-entry.on{border-color:var(--gold)!important;background:rgba(217,184,138,.12)!important}
+#timeline .timeline-entry.on:before{background:var(--gold);transform:scale(1.25)}
+#timeline .timeline-date{color:var(--gold)!important;letter-spacing:.2em!important;font-size:.66rem!important;text-transform:uppercase;font-weight:400}
+#timeline .timeline-entry strong{font:600 1.35rem/1.2 'Cormorant Garamond',Georgia,serif!important;color:var(--cream);margin:4px 0 4px}
+#timeline .timeline-entry small{color:var(--muted)!important;font-weight:300!important;font-size:.84rem!important;line-height:1.45}
+#timeline #timelineOutput{white-space:normal!important;margin-top:18px!important;padding:22px 20px!important;border-radius:22px!important;background:linear-gradient(165deg,rgba(255,255,255,.07),rgba(255,255,255,.02))!important;border:1px solid var(--line)!important;color:var(--cream)!important;text-align:left}
+#timeline #timelineOutput.paper-in{animation:up28In .6s ease both;border-color:var(--gold)!important}
+#timeline .tl-kicker{color:var(--gold);letter-spacing:.24em;font-size:.66rem;text-transform:uppercase;margin-bottom:6px}
+#timeline .tl-title{font:600 1.7rem/1.15 'Cormorant Garamond',Georgia,serif;font-style:italic;margin:0 0 12px;color:var(--cream)}
+#timeline .tl-text p{margin:0 0 .85em;font:400 1.2rem/1.62 'Cormorant Garamond',Georgia,serif;color:var(--cream)}
+.room-open #timeline .timeline-entry,#timeline.room-open .timeline-entry{animation:up28In .7s both}
+#timeline.room-open .timeline-entry:nth-child(2){animation-delay:.1s}
+#timeline.room-open .timeline-entry:nth-child(3){animation-delay:.2s}
+#timeline.room-open .timeline-entry:nth-child(4){animation-delay:.3s}
+
+/* ---- Estrellas ---- */
+#stars .fc-constellation{position:relative;border:1px solid var(--line)!important;background:radial-gradient(ellipse at 50% 20%,rgba(232,180,196,.16),rgba(255,255,255,.02) 70%)!important;border-radius:26px!important;overflow:hidden}
+#stars .fc-caption{color:var(--gold)!important;letter-spacing:.3em!important;font-size:.7rem!important;text-transform:uppercase}
+#stars .fc-names{font-family:'Cormorant Garamond',Georgia,serif!important;font-size:1.9rem!important;font-style:italic}
+#stars .fc-note{font:italic 400 1.15rem 'Cormorant Garamond',Georgia,serif!important;color:var(--muted)!important}
+#stars.room-open .fc-lines path:not([stroke-dasharray]){stroke-dasharray:1;stroke-dashoffset:1;animation:up28Draw 2.2s ease forwards}
+#stars.room-open .fc-lines path:nth-child(2){animation-delay:.8s}
+#stars .fc-stars circle{animation:up28Twinkle 2.6s ease-in-out infinite}
+#stars .fc-stars circle:nth-child(2n){animation-delay:.6s}#stars .fc-stars circle:nth-child(3n){animation-delay:1.2s}
+#stars .up-sky{border:1px solid var(--line)!important;border-radius:26px!important;box-shadow:inset 0 0 60px #0009,0 0 30px #e8b4c422!important}
+#stars .up-sky-card{left:10px!important;right:10px!important;bottom:10px!important;padding:14px 18px!important;max-height:62%;overflow:auto;background:rgba(26,12,29,.92)!important;border:1px solid var(--gold)!important;color:var(--cream)!important;font:400 1.14rem/1.5 'Cormorant Garamond',Georgia,serif!important;backdrop-filter:blur(6px)}
+#stars .up-sky-prog{color:var(--gold)!important;letter-spacing:.14em;font-size:.82rem;text-transform:uppercase}
+#stars .up-sky-hint{font-family:'Jost',sans-serif;letter-spacing:.04em}
+
+/* ---- Constelación desbloqueada ---- */
+.cfx-note2{margin:6px 8px 12px!important;color:var(--muted)!important;font:italic 400 1.05rem/1.55 'Cormorant Garamond',Georgia,serif!important;text-align:center}
+#cfUnlockOverlay .cf-unlock-card{background:radial-gradient(ellipse at 50% 0,#4a2043,#220f26 60%,#12081a 100%)!important;border:1px solid var(--gold)!important;box-shadow:0 0 70px #d9b88a33,inset 0 0 40px #ffffff0d!important}
+#cfUnlockOverlay .cfx-cap{color:var(--gold)!important;letter-spacing:.26em!important;font-size:.72rem!important;text-transform:uppercase}
+#cfUnlockOverlay .cfx-names{font-family:'Cormorant Garamond',Georgia,serif!important;font-size:2rem!important;font-style:italic}
+#cfUnlockOverlay .cfx-note{font:400 1.18rem/1.5 'Cormorant Garamond',Georgia,serif!important;color:var(--cream)!important}
+#cfUnlockOverlay .cfx-days{color:var(--gold)!important}
+#cfUnlockOverlay .cfx-go{background:linear-gradient(135deg,#efdcb4,#c9a06a)!important;color:#2a1329!important;border:0!important;border-radius:999px!important}
+
+@media (prefers-reduced-motion:reduce){
+ .up28-p{display:none}
+ #cartas .envelope-button,#cartas .envelope-button .e,#treasure .tb-gift,.cap-lockwrap .capsule-icon,#cielo14 #skyCanvas,#stars .fc-stars circle{animation:none!important}
+}
+#cartas .envelope-button .e{font-weight:400;font-style:normal}
+.cap-ring,.cap-ring circle{overflow:visible}
+.cap-ring-fg{filter:none!important}
+#treasure .treasure-box .game-action{margin-top:0!important}
+.cfx-note2{position:relative;opacity:0}
+.cf-reveal-in .cfx-note2{animation:cfxRise .9s ease forwards 3.9s}
+@media (prefers-reduced-motion:reduce){.cfx-note2{opacity:1!important;animation:none!important}}
+</style>
+<script id="up28-js">
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+var D={env:"Mi niña,\n\nHay cartas que se escriben con calma, y esta es una de ellas. Quería que existiera un lugar al que pudieras volver cuando necesites recordar lo que significas para mí, sin prisas y sin tener que adivinar nada.\n\nQuiero que sepas que mereces cariño bonito, tranquilidad, respeto y motivos de sobra para sonreír. Que no necesitas hacer nada extraordinario para ser querida: ya lo eres, tal como eres, con tus días buenos y con los difíciles.\n\nGracias por ser parte de mis días, por cada conversación, por cada risa compartida y por todos esos pequeños momentos que hacen especial nuestra historia. No importa cuántas cosas nos falten por vivir; me alegra profundamente que podamos seguir escribiéndolas juntos, una página a la vez.\n\nCuida mucho de ti, descansa cuando lo necesites y no olvides que, en algún lugar, alguien piensa en ti con todo el cariño del mundo.\n\nTe quiero, hoy y en todos los días que vengan. ❤️\n\n— Cristofer",treasure:["Hoy quería recordarte que no necesitas ser perfecta ni tener un día extraordinario para merecer amor. Mereces ser querida en los días ligeros y en los pesados, cuando brillas y cuando solo quieres descansar.\n\nMe alegra coincidir contigo. Guarda este mensajito para cuando quieras volver a leerlo. ❤️", "Entre tantísimas personas y tantísimos lugares, el universo se las arregló para cruzar nuestros caminos. No sé si fue casualidad o destino, pero sí sé que hoy me saca una sonrisa pensar que existes.\n\nGracias por ser tú. 🌙", "Cuando el día se ponga gris, acuérdate de esto: hay alguien que se acuerda de ti sin que haya un motivo. Solo porque sí. Porque tu risa se me queda en la cabeza, porque tus ocurrencias me hacen el día más liviano, porque pensarte me pone de buen humor.\n\nEso también es un regalo. 🎁", "Esta sorpresa no es un objeto ni algo que se pueda envolver. Es una pausa para recordarte que eres alguien muy especial, que tu manera de ser deja huella, y que lo que haces, incluso lo más pequeño, importa más de lo que imaginas.\n\nRespira, sonríe un poquito y sigue brillando a tu ritmo. ✨", "Si pudiera guardar un momento contigo en una cajita, no escogería uno grande: guardaría una conversación cualquiera, de esas que se alargan y en las que nadie quiere despedirse. Ahí, en lo cotidiano, es donde más cerca te siento.\n\nPor muchos momentos así. 💝"],sky:[[60, "18:00 – 19:00", "El día se despide despacio y las primeras luces empiezan a asomar. Es la hora azul: ese ratito en que el cielo todavía guarda un poco de día y ya ofrece las primeras estrellas."], [180, "19:00 – 21:00", "La noche ya está puesta. Lira, Cisne y Águila, el famoso Triángulo de Verano, brillan altas sobre nosotros, y Escorpio y Sagitario se asoman por el sur, como si también quisieran mirar."], [360, "21:00 – 00:00", "Escorpio y Sagitario van bajando hacia el horizonte mientras Pegaso sube por el oriente. El cielo da su vuelta lenta, sin hacer ruido, tal como pasan las horas cuando se está bien acompañado."], [540, "00:00 – 03:00", "La madrugada trae a Piscis y empieza a mostrar a Tauro por el este. Casi todo el mundo duerme; el cielo, en cambio, sigue contando su historia para quien quiera escucharla."], [10000, "03:00 – 05:00", "Es la parte más callada de la noche. Tauro ya está alto y el cielo se prepara para ceder el paso al día. Después de tantas estrellas, también esa noche terminó, pero lo que empezó en ella siguió."]]};
+
+/* ---------- utilidades ---------- */
+function burst(host,glyphs,n){
+ if(!host||RM)return;
+ for(var i=0;i<n;i++){
+  var s=document.createElement('span');s.className='up28-p';s.textContent=glyphs[i%glyphs.length];
+  var a=Math.random()*6.283,d=60+Math.random()*95;
+  s.style.setProperty('--dx',Math.cos(a)*d+'px');s.style.setProperty('--dy',(Math.sin(a)*d-45)+'px');s.style.setProperty('--r',(Math.random()*180-90)+'deg');
+  s.style.animationDelay=(Math.random()*.25)+'s';host.appendChild(s);
+  (function(el){setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},2300)})(s);
+ }
+}
+function type(el,text,sig){
+ if(!el)return;
+ el._tw=(el._tw||0)+1;var id=el._tw;
+ var paras=String(text||'').split('\n\n');if(sig)paras.push(sig);
+ el.innerHTML='';
+ var nodes=paras.map(function(t){var p=document.createElement('p');if(t.charAt(0)==='—')p.className='sig';el.appendChild(p);return p});
+ function full(){paras.forEach(function(t,i){nodes[i].textContent=t})}
+ if(RM){full();return}
+ var pi=0,ci=0;
+ el.onclick=function(){if(el._tw===id){el._tw++;full()}};
+ (function step(){
+  if(el._tw!==id)return;
+  var t=paras[pi];ci+=3;
+  var c=t.charCodeAt(ci-1);if(c>=0xD800&&c<=0xDBFF)ci++;
+  nodes[pi].textContent=t.slice(0,ci);
+  if(ci>=t.length){pi++;ci=0;if(pi>=paras.length)return;setTimeout(step,240);return}
+  setTimeout(step,22);
+ })();
+}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function replay(el,cls){if(!el)return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)}
+
+/* ---------- Cartas ---------- */
+window.show=function(k){
+ var e=$('#letter');if(!e||typeof letters==='undefined'||!letters[k])return;
+ $$('#cartas .buttons button').forEach(function(b){b.classList.toggle('on',(b.getAttribute('onclick')||'').indexOf("'"+k+"'")>-1)});
+ e.style.display='block';replay(e,'paper-in');type(e,letters[k],'— Cristofer 🖤');
+ try{e.scrollIntoView({behavior:'smooth',block:'nearest'})}catch(_){}
+};
+var env=$('#cartas .envelope-button');
+if(env&&!$('.e',env))env.innerHTML='<b class="e">💌</b><span>TOCA PARA ABRIR</span>';
+window.openLetterEnvelope=function(){
+ var o=$('#envelopeLetter'),b=$('#cartas .envelope-button');if(!o)return;
+ if(b){b.classList.add('opened');var s=$('span',b);if(s)s.textContent='CARTA ABIERTA';burst(b,['💌','✨','🤍','💗','✦'],16)}
+ o.classList.add('letter-open');replay(o,'paper-in');type(o,D.env);
+ setTimeout(function(){try{o.scrollIntoView({behavior:'smooth',block:'nearest'})}catch(_){}},300);
+};
+
+/* ---------- Sorpresa ---------- */
+var tb=$('#treasure .treasure-box');
+var order=[0].concat(shuffle(D.treasure.slice(1).map(function(_,i){return i+1}))),tpos=0;
+window.openTreasure=function(){
+ var box=$('#treasure .treasure-box'),o=$('#treasureOutput'),btn=$('#treasure .game-action');if(!box||!o)return;
+ if(box._busy)return;box._busy=true;
+ box.classList.remove('opened');box.classList.add('shake');
+ setTimeout(function(){
+  box.classList.remove('shake');box.classList.add('opened');
+  burst(box,['💖','✨','🎁','💗','⭐','🌸'],22);
+  var m=D.treasure[order[tpos%order.length]];tpos++;
+  replay(o,'paper-in');type(o,m);
+  if(btn)btn.textContent='✨ Otra sorpresa';
+  box._busy=false;
+ },RM?0:650);
+};
+
+/* ---------- Historia ---------- */
+window.timelineNote=function(i){
+ var o=$('#timelineOutput');if(!o)return;
+ var ents=$$('#timeline .timeline-entry');
+ ents.forEach(function(e,k){e.classList.toggle('on',k===i)});
+ var ch=ents[i],dt=ch&&$('.timeline-date',ch),ti=ch&&$('strong',ch);
+ o.innerHTML='';
+ var k=document.createElement('div');k.className='tl-kicker';k.textContent='Capítulo '+(i+1)+' de '+ents.length+(dt?' · '+dt.textContent:'');
+ var h=document.createElement('h4');h.className='tl-title';h.textContent=ti?ti.textContent:'';
+ var t=document.createElement('div');t.className='tl-text';
+ o.appendChild(k);o.appendChild(h);o.appendChild(t);
+ replay(o,'paper-in');type(t,(typeof timelineNotes!=='undefined'&&timelineNotes[i])||'');
+ try{o.scrollIntoView({behavior:'smooth',block:'nearest'})}catch(_){}
+};
+
+/* ---------- Cielo del 14 ---------- */
+(function(){
+ var sl=$('#skyTime'),st=$('#skyStory'),pb=$('#skyPlay');if(!sl||!st||!pb)return;
+ var cur=-1,raf=0,playing=false;
+ function setStory(d){
+  st.classList.add('swap');
+  setTimeout(function(){st.innerHTML='<small></small><p></p>';st.firstChild.textContent=d[1];st.lastChild.textContent=d[2];st.classList.remove('swap')},RM?0:220);
+ }
+ function story(m){for(var i=0;i<D.sky.length;i++){if(m<D.sky[i][0]){if(i!==cur){cur=i;setStory(D.sky[i])}return}}}
+ var rs=window.renderSky;
+ if(typeof rs==='function'){window.renderSky=function(m){rs(m);story(m)}}
+ story(parseInt(sl.value,10)||0);
+ function stop(){playing=false;cancelAnimationFrame(raf);pb.textContent='▶ Recorrer la noche'}
+ pb.addEventListener('click',function(){
+  if(playing){stop();return}
+  playing=true;pb.textContent='⏸ Pausar';
+  var max=+sl.max||660,v=parseFloat(sl.value);if(v>=max-5)v=0;var last=performance.now();
+  (function loop(now){
+   if(!playing)return;
+   v+=(now-last)*0.05;last=now;
+   if(v>=max){v=max;sl.value=v;window.renderSky(v);stop();return}
+   sl.value=v;window.renderSky(Math.round(v));raf=requestAnimationFrame(loop);
+  })(last);
+ });
+ sl.addEventListener('pointerdown',function(){if(playing)stop()});
+ var bh=window.backHome;if(typeof bh==='function'){window.backHome=function(){stop();return bh.apply(this,arguments)}}
+})();
+
+/* ---------- Cápsulas ---------- */
+function capUI(lockedId,cdId,target,start){
+ var locked=document.getElementById(lockedId),cd=document.getElementById(cdId);if(!locked||!cd||$('.cap-grid',locked))return;
+ var icon=$('.capsule-icon',locked);
+ if(icon){
+  var wrap=document.createElement('div');wrap.className='cap-lockwrap';
+  wrap.innerHTML='<svg class="cap-ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="cap-ring-bg" cx="60" cy="60" r="54"/><circle class="cap-ring-fg" cx="60" cy="60" r="54" pathLength="100"/></svg>';
+  icon.parentNode.insertBefore(wrap,icon);wrap.appendChild(icon);
+ }
+ var grid=document.createElement('div');grid.className='cap-grid';
+ grid.innerHTML=['Días','Horas','Min','Seg'].map(function(l){return '<div class="cap-cell"><b>00</b><span>'+l+'</span></div>'}).join('');
+ cd.parentNode.insertBefore(grid,cd.nextSibling);
+ var fg=$('.cap-ring-fg',locked),cells=$$('b',grid);
+ function render(){
+  var m=(cd.textContent||'').match(/(\d+)d\s+(\d+)h\s+(\d+)m\s+(\d+)s/);if(!m)return;
+  for(var i=0;i<4;i++){var s=String(m[i+1]);if(s.length<2)s='0'+s;if(cells[i].textContent!==s){cells[i].textContent=s;replay(cells[i],'tick')}}
+  if(fg){var p=Math.min(1,Math.max(0,(Date.now()-start)/(target-start)));fg.style.strokeDashoffset=String(100-p*100)}
+ }
+ new MutationObserver(render).observe(cd,{childList:true,characterData:true,subtree:true});render();
+}
+capUI('capsuleLocked','capsuleCountdown',new Date(2026,11,14).getTime(),new Date(2026,8,14).getTime());
+capUI('capsuleLocked2','capsuleCountdown2',new Date(2027,8,14).getTime(),new Date(2026,8,14).getTime());
+
+/* ---------- Estrellas ---------- */
+$$('#stars .fc-lines path:not([stroke-dasharray])').forEach(function(p){p.setAttribute('pathLength','1')});
 })();
 </script>
