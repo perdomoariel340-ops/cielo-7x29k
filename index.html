@@ -2476,3 +2476,404 @@ body:has(.npu-now-playing.show) #up22Mute{bottom:88px!important}
 .npu-tools-row>.npu-action{flex:0 0 auto!important;white-space:nowrap;border-radius:14px!important;padding:12px 16px!important}
 .npu-tools-row>.npu-chip{flex:1 1 auto!important;text-align:center;font-size:.72rem!important;line-height:1.35}
 </style>
+
+
+<style id="firebase-private-styles">
+.firebase-private-panel{max-width:480px;margin:16px auto;padding:18px;border:1px solid rgba(217,184,138,.35);border-radius:18px;background:rgba(255,255,255,.045);text-align:left}
+.firebase-private-panel h3{margin:0 0 8px;color:#f0d7df;font:500 1.35rem Georgia,serif}
+.firebase-private-panel p{color:#cdb7c2;line-height:1.55;font-size:.9rem}
+.firebase-private-panel input{display:block;width:100%;box-sizing:border-box;margin:9px 0;padding:12px 14px;border:1px solid rgba(217,184,138,.35);border-radius:12px;background:rgba(255,255,255,.06);color:#fff;font:inherit}
+.firebase-private-panel button,.firebase-private-bar button{border:0;border-radius:999px;padding:10px 16px;background:linear-gradient(135deg,#efdcb4,#c9a06a);color:#2a1329;font-weight:600;cursor:pointer;margin:5px 5px 0 0}
+.firebase-private-error{min-height:1.4em;color:#f2a9bd!important;margin:8px 0 0}
+.firebase-private-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;max-width:480px;margin:12px auto;padding:10px 13px;border:1px solid rgba(217,184,138,.25);border-radius:14px;background:rgba(255,255,255,.035);color:#e9dce3;font-size:.86rem}
+.firebase-private-bar button{margin:0;padding:8px 13px}
+.firebase-private-loading{color:#d9c9ff;text-align:center;padding:12px}
+.firebase-private-item-meta{display:block;color:#e9c9d6;font-size:.78rem;opacity:.85;margin-bottom:5px}
+.firebase-private-item-actions{display:flex;gap:5px;flex:none}
+.firebase-private-item-actions button{margin:0;padding:5px 10px;border-radius:9px;font-size:.85rem}
+.firebase-private-item-text{flex:1;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.firebase-private-locked{opacity:.75}
+</style>
+
+<script type="module" id="firebase-private-sync">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {
+  getFirestore, collection, addDoc, updateDoc, deleteDoc, doc,
+  onSnapshot, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/*
+ * CONFIGURACIÓN DEL PROYECTO.
+ * La configuración web de Firebase no es una contraseña ni una clave privada.
+ */
+const firebaseConfig = {
+  apiKey: "AIzaSyCn1iUf1l0_VvN4zFnWz04pFV4yfNxAeYs",
+  authDomain: "nuestrouniverso-e754f.firebaseapp.com",
+  projectId: "nuestrouniverso-e754f",
+  storageBucket: "nuestrouniverso-e754f.firebasestorage.app",
+  messagingSenderId: "52764376482",
+  appId: "1:52764376482:web:d113c57607661d83dd46fb",
+  measurementId: "G-8ERCEQE0QL"
+};
+
+/*
+ * IMPORTANTE:
+ * Reemplaza estos dos textos por los UID reales de las dos cuentas autorizadas.
+ * Deben coincidir con los UID escritos en las reglas de Firestore.
+ */
+const ALLOWED_UIDS = [
+  "LBulWewMpcRWfc69zjAoPQ7Xpd12",
+  "UQtwRs1QU9MnJpTk7hIyeupmell1"
+];
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const state = {
+  user: null,
+  visits: [],
+  dreams: [],
+  stopVisits: null,
+  stopDreams: null,
+  sections: {}
+};
+
+const $id = id => document.getElementById(id);
+const escHtml = value => String(value ?? "").replace(/[&<>"']/g, ch => ({
+  "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+}[ch]));
+const dateLabel = () => new Date().toLocaleDateString("es-CO", {
+  day:"numeric", month:"long", year:"numeric"
+});
+const isConfigured = () => ALLOWED_UIDS.every(uid =>
+  uid && !uid.startsWith("REEMPLAZAR_")
+);
+
+function showToast(message) {
+  const toast = $id("up21Toast");
+  if (toast) {
+    toast.textContent = message;
+    toast.style.display = "block";
+    clearTimeout(toast._firebaseTimer);
+    toast._firebaseTimer = setTimeout(() => toast.style.display = "none", 3800);
+  } else {
+    alert(message);
+  }
+}
+
+function setPanelMessage(section, message, isError = false) {
+  const el = section?.querySelector(".firebase-private-error");
+  if (el) {
+    el.textContent = message || "";
+    el.style.color = isError ? "#f2a9bd" : "#cdb7c2";
+  }
+}
+
+function buildPrivatePanels() {
+  ["cartaella", "suenos"].forEach(sectionId => {
+    const section = $id(sectionId);
+    const content = section?.querySelector(".up21-box");
+    if (!section || !content || section.querySelector(".firebase-private-panel")) return;
+
+    content.style.display = "none";
+
+    const panel = document.createElement("div");
+    panel.className = "firebase-private-panel";
+    panel.innerHTML = `
+      <h3>🔐 Nuestro espacio privado</h3>
+      <p>Inicien sesión con una de las dos cuentas autorizadas para escribir y sincronizar sus recuerdos entre celulares.</p>
+      <form class="firebase-private-form">
+        <input class="firebase-email" type="email" autocomplete="username"
+          placeholder="Correo electrónico" aria-label="Correo electrónico" required>
+        <input class="firebase-password" type="password" autocomplete="current-password"
+          placeholder="Contraseña" aria-label="Contraseña" required>
+        <button type="submit">Entrar a nuestro espacio 💗</button>
+      </form>
+      <p class="firebase-private-error" role="status" aria-live="polite"></p>
+    `;
+    content.before(panel);
+
+    const bar = document.createElement("div");
+    bar.className = "firebase-private-bar";
+    bar.hidden = true;
+    bar.innerHTML = `<span class="firebase-user-label">Sesión privada activa</span><button type="button">Cerrar sesión</button>`;
+    panel.after(bar);
+
+    panel.querySelector("form").addEventListener("submit", async event => {
+      event.preventDefault();
+      const email = panel.querySelector(".firebase-email").value.trim();
+      const password = panel.querySelector(".firebase-password").value;
+      const button = panel.querySelector("button[type=submit]");
+      button.disabled = true;
+      button.textContent = "Entrando…";
+      setPanelMessage(panel, "");
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+      } catch (error) {
+        setPanelMessage(panel, friendlyAuthError(error), true);
+      } finally {
+        button.disabled = false;
+        button.textContent = "Entrar a nuestro espacio 💗";
+      }
+    });
+
+    bar.querySelector("button").addEventListener("click", async () => {
+      try { await signOut(auth); }
+      catch (_) { setPanelMessage(panel, "No se pudo cerrar la sesión. Inténtalo de nuevo.", true); }
+    });
+
+    state.sections[sectionId] = { section, content, panel, bar };
+  });
+}
+
+function friendlyAuthError(error) {
+  const code = error?.code || "";
+  if (code.includes("invalid-credential") || code.includes("wrong-password") || code.includes("user-not-found")) {
+    return "El correo o la contraseña no son correctos.";
+  }
+  if (code.includes("invalid-email")) return "Escribe un correo electrónico válido.";
+  if (code.includes("too-many-requests")) return "Hubo demasiados intentos. Espera un momento y vuelve a intentarlo.";
+  if (code.includes("network-request-failed")) return "No hay conexión. Revisa tu internet e inténtalo otra vez.";
+  if (code.includes("operation-not-allowed")) return "Activa el método Correo electrónico/Contraseña en Firebase Authentication.";
+  return "No se pudo iniciar sesión. Revisa la configuración de Firebase e inténtalo otra vez.";
+}
+
+function renderAccess() {
+  const authorized = !!state.user && ALLOWED_UIDS.includes(state.user.uid);
+  Object.values(state.sections).forEach(({content,panel,bar}) => {
+    content.style.display = authorized ? "" : "none";
+    panel.hidden = authorized;
+    bar.hidden = !authorized;
+    const label = bar.querySelector(".firebase-user-label");
+    if (label && state.user) label.textContent = "Sesión: " + (state.user.email || "cuenta autorizada");
+    if (state.user && !authorized) {
+      panel.hidden = false;
+      setPanelMessage(panel,
+        isConfigured()
+          ? "Esta cuenta inició sesión, pero su UID no está autorizado. Revisa la lista ALLOWED_UIDS y las reglas de Firestore."
+          : "Falta configurar los dos UID autorizados en este archivo antes de usar el espacio privado.",
+        true
+      );
+    } else if (!state.user) {
+      setPanelMessage(panel, isConfigured() ? "" : "La lista de usuarios autorizados ya está configurada.", true);
+    }
+  });
+}
+
+function stopListeners() {
+  if (state.stopVisits) state.stopVisits();
+  if (state.stopDreams) state.stopDreams();
+  state.stopVisits = null;
+  state.stopDreams = null;
+}
+
+function renderVisits() {
+  const list = $id("gbList");
+  if (!list) return;
+  list.replaceChildren();
+  if (!state.visits.length) {
+    const empty = document.createElement("p");
+    empty.className = "muted";
+    empty.style.textAlign = "center";
+    empty.textContent = "Aún no hay mensajes. Escribe el primero 🖤";
+    list.append(empty);
+    return;
+  }
+  [...state.visits].reverse().forEach(item => {
+    const card = document.createElement("div");
+    card.className = "up21-item";
+    const body = document.createElement("div");
+    body.className = "firebase-private-item-text";
+    const meta = document.createElement("small");
+    meta.className = "firebase-private-item-meta";
+    meta.textContent = [item.dateLabel || "", item.author || ""].filter(Boolean).join(" · ");
+    const message = document.createElement("span");
+    message.textContent = item.text || "";
+    body.append(meta, message);
+    card.append(body);
+    list.append(card);
+  });
+}
+
+function renderDreams() {
+  const list = $id("dreamList");
+  if (!list) return;
+  list.replaceChildren();
+  if (!state.dreams.length) {
+    const empty = document.createElement("p");
+    empty.className = "muted";
+    empty.style.textAlign = "center";
+    empty.textContent = "Todavía no hay sueños. Agrega el primero 🌠";
+    list.append(empty);
+    return;
+  }
+
+  state.dreams.forEach(item => {
+    const card = document.createElement("div");
+    card.className = "up21-item" + (item.done ? " done" : "");
+    const text = document.createElement("button");
+    text.type = "button";
+    text.className = "firebase-private-item-text";
+    text.style.cssText = "background:transparent;color:inherit;border:0;padding:0;margin:0;text-align:left;font:inherit;cursor:pointer";
+    text.textContent = (item.done ? "✅ " : "⭐ ") + (item.text || "");
+    text.addEventListener("click", () => window.dreamToggleById(item.id));
+
+    const actions = document.createElement("div");
+    actions.className = "firebase-private-item-actions";
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "x";
+    remove.textContent = "✕";
+    remove.setAttribute("aria-label", "Eliminar sueño");
+    remove.addEventListener("click", () => window.dreamDelById(item.id));
+    actions.append(remove);
+    card.append(text, actions);
+    list.append(card);
+  });
+}
+
+function listenToPrivateData() {
+  stopListeners();
+  state.visits = [];
+  state.dreams = [];
+  renderVisits();
+  renderDreams();
+
+  state.stopVisits = onSnapshot(collection(db, "visitas"), snapshot => {
+    state.visits = snapshot.docs.map(item => ({id:item.id, ...item.data()}))
+      .sort((a,b) => {
+        const at = a.createdAt?.toMillis?.() || 0;
+        const bt = b.createdAt?.toMillis?.() || 0;
+        return at - bt;
+      });
+    renderVisits();
+  }, error => {
+    console.error("Firestore visitas:", error);
+    Object.values(state.sections).forEach(s => setPanelMessage(s.panel, "No se pudo leer el libro de visitas. Revisa las reglas de Firestore.", true));
+  });
+
+  state.stopDreams = onSnapshot(collection(db, "suenos"), snapshot => {
+    state.dreams = snapshot.docs.map(item => ({id:item.id, ...item.data()}))
+      .sort((a,b) => {
+        const at = a.createdAt?.toMillis?.() || 0;
+        const bt = b.createdAt?.toMillis?.() || 0;
+        return at - bt;
+      });
+    renderDreams();
+  }, error => {
+    console.error("Firestore sueños:", error);
+    Object.values(state.sections).forEach(s => setPanelMessage(s.panel, "No se pudo leer la lista de sueños. Revisa las reglas de Firestore.", true));
+  });
+}
+
+onAuthStateChanged(auth, user => {
+  state.user = user || null;
+  stopListeners();
+  const authorized = !!user && ALLOWED_UIDS.includes(user.uid);
+  renderAccess();
+  if (authorized) {
+    listenToPrivateData();
+  } else {
+    state.visits = [];
+    state.dreams = [];
+    renderVisits();
+    renderDreams();
+  }
+});
+
+window.gbAdd = async function() {
+  const input = $id("gbInput");
+  const message = input?.value.trim();
+  if (!message) return;
+  if (!state.user || !ALLOWED_UIDS.includes(state.user.uid)) {
+    showToast("Inicia sesión con una cuenta autorizada 🔐");
+    return;
+  }
+  try {
+    await addDoc(collection(db, "visitas"), {
+      text: message,
+      dateLabel: dateLabel(),
+      author: state.user.email || "",
+      createdAt: serverTimestamp()
+    });
+    input.value = "";
+    showToast("Mensaje compartido entre los dos 💌");
+  } catch (error) {
+    console.error(error);
+    showToast("No se pudo guardar. Revisa las reglas y tu conexión.");
+  }
+};
+
+window.dreamAdd = async function() {
+  const input = $id("dreamInput");
+  const dream = input?.value.trim();
+  if (!dream) return;
+  if (!state.user || !ALLOWED_UIDS.includes(state.user.uid)) {
+    showToast("Inicia sesión con una cuenta autorizada 🔐");
+    return;
+  }
+  try {
+    await addDoc(collection(db, "suenos"), {
+      text: dream,
+      done: false,
+      author: state.user.email || "",
+      createdAt: serverTimestamp()
+    });
+    input.value = "";
+    showToast("Nuevo sueño compartido 🌠");
+  } catch (error) {
+    console.error(error);
+    showToast("No se pudo guardar. Revisa las reglas y tu conexión.");
+  }
+};
+
+window.dreamToggleById = async function(id) {
+  if (!state.user || !ALLOWED_UIDS.includes(state.user.uid)) return;
+  const item = state.dreams.find(d => d.id === id);
+  if (!item) return;
+  try {
+    await updateDoc(doc(db, "suenos", id), {done: !item.done, updatedAt: serverTimestamp()});
+  } catch (error) {
+    console.error(error);
+    showToast("No se pudo actualizar el sueño.");
+  }
+};
+
+window.dreamDelById = async function(id) {
+  if (!state.user || !ALLOWED_UIDS.includes(state.user.uid)) return;
+  try {
+    await deleteDoc(doc(db, "suenos", id));
+  } catch (error) {
+    console.error(error);
+    showToast("No se pudo eliminar el sueño.");
+  }
+};
+
+/* Compatibilidad con los botones y funciones que ya tenía la página. */
+window.dreamToggle = function(index) {
+  const item = state.dreams[index];
+  if (item) window.dreamToggleById(item.id);
+};
+window.dreamDel = function(index) {
+  const item = state.dreams[index];
+  if (item) window.dreamDelById(item.id);
+};
+window.gbSend = function() {
+  const typed = $id("gbInput")?.value.trim();
+  const messages = typed ? [typed] : state.visits.slice(-3).map(item => item.text);
+  if (!messages.length) { showToast("Escribe algo primero 💌"); return; }
+  const text = "📒 Del libro de visitas:\n\n" + messages.join("\n\n");
+  window.open("https://wa.me/573332524719?text=" + encodeURIComponent(text), "_blank");
+};
+window.dreamSend = function() {
+  if (!state.dreams.length) { showToast("Agrega al menos un sueño 🌠"); return; }
+  const text = "🌠 Nuestra lista de sueños:\n\n" + state.dreams.map(item => (item.done ? "✅ " : "⭐ ") + item.text).join("\n");
+  window.open("https://wa.me/573332524719?text=" + encodeURIComponent(text), "_blank");
+};
+
+buildPrivatePanels();
+</script>
